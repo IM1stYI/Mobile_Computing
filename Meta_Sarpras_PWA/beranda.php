@@ -9,7 +9,7 @@ pwa_open('Beranda'); pwa_header($u, 'Meta Sarpras', 'dark', 'LAYANAN MAHASISWA')
     <main>
       <section class="welcome">
         <div class="eb">PORTAL MAHASISWA</div>
-        <h2>Selamat datang, di Politeknik  <?= h($nmDepan) ?>!</h2>
+        <h2>Selamat datang, di Politeknik meta <?= h($nmDepan) ?>!</h2>
         <p>NIM <?= h($u['nim']) ?> • Semua kebutuhan sarana kampus, kini dalam genggaman.</p>
         <div class="aktif"><svg><use href="#grad" /></svg>Mahasiswa aktif</div>
       </section>
