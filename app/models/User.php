@@ -1,6 +1,12 @@
 <?php
 /** Model: tabel user (menggabungkan admin & mahasiswa) */
 class User {
+    const ADMIN_ROLES = ['admin', 'admin_sarpras'];
+
+    static function isAdminRole(string $role): bool {
+        return in_array($role, self::ADMIN_ROLES, true);
+    }
+
     static function find(int $id): ?array {
         $s = db()->prepare('SELECT * FROM user WHERE id_user=?');
         $s->execute([$id]);
@@ -29,7 +35,7 @@ class User {
     }
 
     static function loginAdmin(string $username, string $pw): ?array {
-        $s = db()->prepare("SELECT * FROM user WHERE username=? AND role='admin'");
+        $s = db()->prepare("SELECT * FROM user WHERE username=? AND role IN ('admin', 'admin_sarpras')");
         $s->execute([$username]);
         $u = $s->fetch();
         if ($u && password_verify($pw, $u['password'])) {
@@ -61,7 +67,7 @@ class User {
     }
 
     static function allAdmin(): array {
-        return db()->query("SELECT id_user id, id_user id_admin, username, nama_user nama, nama_user nama_admin FROM user WHERE role='admin' ORDER BY id_user")->fetchAll();
+        return db()->query("SELECT id_user id, id_user id_admin, username, nama_user nama, nama_user nama_admin, role FROM user WHERE role IN ('admin', 'admin_sarpras') ORDER BY id_user")->fetchAll();
     }
 
     static function countMahasiswa(): int {
@@ -69,7 +75,7 @@ class User {
     }
 
     static function countAdmin(): int {
-        return (int) db()->query("SELECT COUNT(*) FROM user WHERE role='admin'")->fetchColumn();
+        return (int) db()->query("SELECT COUNT(*) FROM user WHERE role IN ('admin', 'admin_sarpras')")->fetchColumn();
     }
 
     static function usernameAda(string $u, ?int $excludeId = null): bool {
@@ -102,9 +108,10 @@ class User {
         return (int) db()->lastInsertId();
     }
 
-    static function createAdmin(string $username, string $nama, string $pw): int {
-        $s = db()->prepare("INSERT INTO user (username, password, nama_user, nim, role) VALUES (?,?,?,NULL, 'admin')");
-        $s->execute([$username, password_hash($pw, PASSWORD_DEFAULT), $nama]);
+    static function createAdmin(string $username, string $nama, string $pw, string $role = 'admin'): int {
+        if (!self::isAdminRole($role)) $role = 'admin';
+        $s = db()->prepare('INSERT INTO user (username, password, nama_user, nim, role) VALUES (?,?,?,NULL,?)');
+        $s->execute([$username, password_hash($pw, PASSWORD_DEFAULT), $nama, $role]);
         return (int) db()->lastInsertId();
     }
 

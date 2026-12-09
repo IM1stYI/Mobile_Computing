@@ -97,11 +97,15 @@ function admin_user(): ?array {
     if ($u === false) {
         $id = isset($_SESSION['admin_id']) ? (int)$_SESSION['admin_id'] : 0;
         $u = $id ? User::find($id) : null;
-        if ($u && $u['role'] !== 'admin') $u = null;
+        if ($u && !User::isAdminRole($u['role'] ?? '')) $u = null;
     }
     return $u;
 }
 function admin_require(): array { $u = admin_user(); if (!$u) redirect('login.php'); return $u; }
+function admin_can_manage_accounts(?array $u = null): bool {
+    $u = $u ?? admin_user();
+    return $u !== null && ($u['role'] ?? '') === 'admin';
+}
 
 // ---------- upload foto ----------
 /** @return string|null nama file tersimpan, atau null bila tidak ada file. Melempar RuntimeException bila tidak valid. */

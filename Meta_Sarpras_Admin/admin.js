@@ -32,9 +32,10 @@ const MENU = [
 ];
 
 function shell(o) {
-    const app = typeof APP !== 'undefined' ? APP : { badges: o.badges || {}, admin: { nama: 'Admin', username: 'admin' }, date: o.date || '', csrf: '', today: new Date().toISOString().slice(0, 10) };
+    const app = typeof APP !== 'undefined' ? APP : { badges: o.badges || {}, admin: { nama: 'Admin', username: 'admin', role: 'admin', can_manage_akun: true }, date: o.date || '', csrf: '', today: new Date().toISOString().slice(0, 10) };
     const b = app.badges || {};
-    const P = app.admin || { nama: 'Admin', username: 'admin' };
+    const P = app.admin || { nama: 'Admin', username: 'admin', role: 'admin', can_manage_akun: true };
+    const canManageAkun = P.can_manage_akun !== false;
 
     document.body.innerHTML = `
     <div class="scrim" id="scrim"></div>
@@ -49,16 +50,19 @@ function shell(o) {
                     POLITEKNIK <span>META</span>
                 </div>
                 <div class="brand-sub">
-                    ADMINISTRATOR SARPRAS
+                    ${canManageAkun ? 'ADMINISTRATOR SARPRAS' : 'ADMIN SARPRAS'}
                 </div>
             </div>
         </div>
 
-        ${MENU.map(([t, l]) => `
+        ${MENU.map(([t, l]) => {
+            const items = l.filter(([k]) => k !== 'akun' || canManageAkun);
+            if (!items.length) return '';
+            return `
             <div class="msec">
                 <div class="mtitle">${t}</div>
 
-                ${l.map(([k, i, n, h]) => `
+                ${items.map(([k, i, n, h]) => `
                     <a class="mi ${k == o.active ? 'on' : ''}" href="${h}">
                         <span>${i}</span>
                         ${n}
@@ -67,7 +71,7 @@ function shell(o) {
                 `).join('')}
 
             </div>
-        `).join('')}
+        `}).join('')}
 
     </aside>
 

@@ -11,6 +11,8 @@ function admin_open(string $title, array $data = [], string $head = ''): void {
         'admin' => [
             'nama' => h($nama),
             'username' => h($adm['username']),
+            'role' => $adm['role'],
+            'can_manage_akun' => admin_can_manage_accounts($adm),
             'foto_url' => $hasFoto ? foto_url($foto) : null,
             'inisial' => h(inisial($nama)),
         ],

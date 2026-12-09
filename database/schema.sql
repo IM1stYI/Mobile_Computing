@@ -25,7 +25,7 @@ CREATE TABLE `user` (
   `nama_user` VARCHAR(100) NOT NULL,
   `nim` VARCHAR(20) NULL UNIQUE,
   `foto` VARCHAR(255) NULL DEFAULT NULL,
-  `role` ENUM('admin', 'mahasiswa') NOT NULL DEFAULT 'mahasiswa'
+  `role` ENUM('admin', 'admin_sarpras', 'mahasiswa') NOT NULL DEFAULT 'mahasiswa'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -89,11 +89,13 @@ CREATE TABLE `tanggapan` (
 -- --------------------------------------------------------
 -- Data Awal / Contoh (Seeder)
 -- Password Admin: zaki123
+-- Password Admin Sarpras Biasa: sarpras123
 -- Password Mahasiswa: mahasiswa
 -- --------------------------------------------------------
 INSERT INTO `user` (`id_user`, `username`, `password`, `nama_user`, `nim`, `role`) VALUES
 (1, 'zakiajja', '$2y$12$vDvnVfMticpvKDollPFZru/3CsNwf4WS8BfgeXZXGZCG/Kh87VCY.', 'Zaki', NULL, 'admin'),
-(2, '2425010', '$2y$12$QasRAG5Y9rjbcLTZQsKeAOQO/NpGgH7Y9c7Wtjljvn5p6sXx9W/OW', 'Yazid', '2425010', 'mahasiswa');
+(2, '2425010', '$2y$12$QasRAG5Y9rjbcLTZQsKeAOQO/NpGgH7Y9c7Wtjljvn5p6sXx9W/OW', 'Yazid', '2425010', 'mahasiswa'),
+(3, 'sarpras', '$2y$10$6xGRoYCPsq5xH4NmO6caFO2E3.fI4Dc9rtlW0JiY886xLxjd3E62G', 'Petugas Sarpras', NULL, 'admin_sarpras');
 
 INSERT INTO `pengaduan` (`id_pengaduan`, `id_user`, `id_admin`, `deskripsi_pengaduan`, `foto_pengaduan`, `tanggal`, `status_pengaduan`) VALUES
 (1, 2, 1, 'Spidol tidak nyata', NULL, CURDATE(), 'Sedang diproses');

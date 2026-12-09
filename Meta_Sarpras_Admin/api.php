@@ -54,6 +54,7 @@ try {
     }
 
     case 'akun.mhs.tambah': {
+        if (!admin_can_manage_accounts($adm)) fail('Akses ditolak. Admin Sarpras tidak memiliki izin mengelola akun.', 403);
         $nim = $str('nim'); $nama = $str('nama'); $pw = (string)($in['password'] ?? '');
         if (!preg_match('/^\d{3,20}$/', $nim)) fail('NIM harus berupa angka (3–20 digit).');
         if ($nama === '' || mb_strlen($nama) > 100) fail('Nama lengkap wajib diisi (maksimal 100 karakter).');
@@ -64,6 +65,7 @@ try {
     }
 
     case 'akun.mhs.hapus': {
+        if (!admin_can_manage_accounts($adm)) fail('Akses ditolak. Admin Sarpras tidak memiliki izin mengelola akun.', 403);
         $id = $int('id');
         try { User::delete($id); }
         catch (PDOException $e) { fail('Akun tidak dapat dihapus karena sudah memiliki data pengaduan atau peminjaman.'); }
@@ -71,19 +73,23 @@ try {
     }
 
     case 'akun.mhs.reset': {
+        if (!admin_can_manage_accounts($adm)) fail('Akses ditolak. Admin Sarpras tidak memiliki izin mengelola akun.', 403);
         $id = $int('id'); if (!User::find($id)) fail('Akun tidak ditemukan.', 404);
         User::resetPassword($id, 'password123');
         out(['ok' => true]);
     }
 
     case 'akun.admin.tambah': {
+        if (!admin_can_manage_accounts($adm)) fail('Akses ditolak. Admin Sarpras tidak memiliki izin mengelola akun.', 403);
         $u = $str('username'); $nama = $str('nama'); $pw = (string)($in['password'] ?? '');
+        $role = $str('role') ?: 'admin_sarpras';
+        if (!User::isAdminRole($role)) fail('Peran admin tidak valid.');
         if (!preg_match('/^[A-Za-z0-9_.-]{3,50}$/', $u)) fail('Username 3–50 karakter (huruf, angka, titik, strip, garis bawah).');
         if ($nama === '' || mb_strlen($nama) > 100) fail('Nama lengkap petugas wajib diisi.');
         if (strlen($pw) < 6) fail('Password minimal 6 karakter.');
         if (User::usernameAda($u)) fail('Username sudah dipakai.');
-        $id = User::createAdmin($u, $nama, $pw);
-        out(['ok' => true, 'row' => h_deep(['id' => $id, 'username' => $u, 'nama' => $nama])]);
+        $id = User::createAdmin($u, $nama, $pw, $role);
+        out(['ok' => true, 'row' => h_deep(['id' => $id, 'username' => $u, 'nama' => $nama, 'role' => $role])]);
     }
 
     case 'profil.nama': {

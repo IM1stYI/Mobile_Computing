@@ -214,7 +214,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p class="em<?= $err ? ' show' : '' ?>" id="em" role="alert"><?= h($err) ?></p>
             <button class="sb" type="submit">🔓 Masuk sebagai Administrator</button>
         </form>
-        <p class="hint" style="text-align:center;margin:-8px 0 16px;font-size:11px;color:#6b7280">Akun demo: <b>zakiajja</b> / <b>zaki123</b></p>
+        <p class="hint" style="text-align:center;margin:-8px 0 16px;font-size:11px;color:#6b7280">Akun demo Admin: <b>zakiajja</b> / <b>zaki123</b><br>Admin Sarpras Biasa: <b>sarpras</b> / <b>sarpras123</b></p>
         <hr><a class="bk" href="../Meta_Sarpras_PWA/login.php" id="bk">← Kembali ke Portal Mahasiswa</a>
     </div>
     <div class="toast" id="toast"></div>

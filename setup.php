@@ -19,7 +19,8 @@ try {
 <h1 class="<?= $ok ? 'ok' : 'er' ?>"><?= $ok ? '✅ Setup berhasil' : '❌ Setup gagal' ?></h1><p><?= $msg ?></p>
 <?php if ($ok): ?>
 <table><tr><th>Peran</th><th>Login</th><th>Password</th></tr>
-<tr><td>Admin</td><td>zakiajja</td><td>zaki123</td></tr>
+<tr><td>Admin Utama</td><td>zakiajja</td><td>zaki123</td></tr>
+<tr><td>Admin Sarpras Biasa</td><td>sarpras</td><td>sarpras123</td></tr>
 <tr><td>Mahasiswa</td><td>NIM 2425010</td><td>mahasiswa</td></tr></table>
 <p><a href="Meta_Sarpras_PWA/splash.php">→ Buka aplikasi mahasiswa (PWA)</a><br><a href="Meta_Sarpras_Admin/login.php">→ Buka panel admin</a></p>
 <p style="font-size:12px;color:#7b8798">Setup aman diulang: data yang sudah ada tidak ditimpa.</p>

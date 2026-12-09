@@ -35,14 +35,21 @@ ob_start(); ?>
 <script>
 shell({ active: 'profil', title: 'Profil Akun' });
 const P = APP.admin;
+const isSarprasBiasa = P.role === 'admin_sarpras';
+const roleTag = isSarprasBiasa
+  ? '<span class="role" style="background:#1e3a8a;border-color:#1d4ed8">@SARPRAS</span>'
+  : '<span class="role">@ADMIN</span>';
+const hakAkses = isSarprasBiasa
+  ? 'Admin Sarpras Biasa (tanpa kelola akun)'
+  : 'Administrator Sarpras (penuh)';
 $('#content').innerHTML = `<div class="pgrid">
 <section class="card pc">
 <div class="av-wrap"><button type="button" class="av-btn" id="btnPickFoto" title="Ganti foto profil" aria-label="Ganti foto profil"><div class="big" id="bigAv">${avatarHtml(P.foto_url, P.nama)}</div><span class="av-cam" aria-hidden="true">📷</span></button></div>
-<h2 id="pn">${P.nama}</h2><span class="role">@ADMIN</span>
+<h2 id="pn">${P.nama}</h2>${roleTag}
 <div class="av-acts"><button type="button" class="b p" id="btnGantiFoto">📷 Ganti Foto</button><button type="button" class="b r" id="btnHapusFoto" ${P.foto_url ? '' : 'hidden'}>🗑️ Hapus</button></div>
 <p class="av-hint">Format JPG, PNG, atau WEBP • Maks. 5 MB</p>
 <input type="file" id="inpFoto" accept="image/jpeg,image/png,image/webp" hidden>
-<div class="il"><div><small>Username</small><b>${P.username}</b></div><div><small>Hak akses</small><b>Administrator Sarpras (penuh)</b></div></div></section>
+<div class="il"><div><small>Username</small><b>${P.username}</b></div><div><small>Hak akses</small><b>${hakAkses}</b></div></div></section>
 <div style="display:flex;flex-direction:column;gap:24px">
 <form class="card pf" id="fp" novalidate><div><h2>👤 Informasi Profil</h2><p>Perbarui nama petugas administrator. Username tidak dapat diubah.</p></div>
 <div class="row2"><div><label for="n">Nama Lengkap <i>*</i></label><input id="n" value="${P.nama}" maxlength="100"></div><div><label for="u">Username</label><input id="u" value="${P.username}" readonly></div></div>
